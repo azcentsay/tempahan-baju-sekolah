@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=DasruRbksiBnkj4YrWecNjMhAOk9yUCjfOEPTehi_UUJpSJLGih7O1PZ_W1dn9n_4qU2l5RBtx3mW9Nf_0Ob-t63u7ON-tGjKRQhkckShg3oWZyrl6WMCSOW5isIu860-6whrOh6hYwbwX1K-1lYUx1APRCxSdYVg9u-dhjPtVYBrzL-eGBEXTq_jPTpXvDh_b4-RuuiDmnIY4dXwTdOKcxoH4tazpfiaTIG1v09lwjl2lulXvrKSEDM5JIutgmhJsBPFQSltCKHNdJX-tJHuS6h3flEHv_9Fg22RGOYi1dS8v6Al8hh-R2jd9VkRitd" charset="UTF-8"></script><script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=br7oLZ4bS2zqf-Mj0P1N2QElmxCJ7PTNbmURAeATlbY7NzZXpWe7sY9oyQnHkgdMiS4Lvnk7CPG5FhzMHzCi9nzJSMnTHyFF435xSuwjN68VkLboArx8K0Ii1lRjujVDFe23wV0urJWaWOk1iJm-Q7jOL75vCOfe3Ut3k3zm5c1FDjl-YlPX6IvW4oQdErUkAKfkFFTQyQfypmLeWir1ycriRyztR-8iK5HoeVejlrYnUoLQRiLVPs5ja0JcqVjm2NVlrsoENnAwviHbqPz_jfEp1R-QhfXD_NAX1xju_2EpCA4PiWvrBXsCOZRxVs6F" charset="UTF-8"></script><base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 15px;
+      font-family: Arial, sans-serif;
+      background: #f2f5f3;
+      color: #26352b;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .header {
+      background: #176b45;
+      color: white;
+      padding: 25px 15px;
+      border-radius: 15px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .header h2 { margin: 0 0 8px; }
+    .header p { margin: 0; font-size: 14px; }
+
+    .section {
+      background: white;
+      padding: 18px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px #0000000c;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 12px 0 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      background: white;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .product {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .product.selected {
+      border: 2px solid #176b45;
+      box-shadow: 0 0 0 2px #176b4520;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 165px;
+      object-fit: contain;
+      background: #f4f4f4;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .product-name {
+      padding: 8px 10px 0;
+      font-weight: bold;
+    }
+
+    .product-price {
+      padding: 5px 10px;
+      color: #176b45;
+      font-size: 13px;
+    }
+
+    .options {
+      padding: 10px;
+      display: none;
+      border-top: 1px solid #eee;
+    }
+
+    .options.show { display: block; }
+
+    .add-btn, .submit-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      background: #176b45;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .submit-btn {
+      background: #e58a20;
+      padding: 16px;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .cart-item {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .remove {
+      color: #d33;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .total {
+      font-size: 19px;
+      font-weight: bold;
+      text-align: right;
+      margin-top: 15px;
+      color: #176b45;
+    }
+
+    /* Notifikasi tempahan berjaya */
+.toast-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast-overlay.show {
+  display: flex;
+}
+
+.toast-box {
+  background: white;
+  padding: 22px 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 5px 25px #00000030;
+  animation: toastPop .2s ease-out;
+}
+
+.toast-icon {
+  color: #176b45;
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.toast-message {
+  color: #176b45;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+@keyframes toastPop {
+  from {
+    transform: scale(.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}.success {
+      display: none;
+      background: #e2f6e8;
+      border: 1px solid #8ac69b;
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .success a {
+      display: inline-block;
+      background: #176b45;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 12px;
+    }
+
+    .error {
+      color: #c62828;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    @media(max-width: 420px) {
+      .product-image { height: 125px; }
+      body { padding: 9px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="header">
+    <h2>TEMPAHAN BAJU SUKAN</h2>
+    <p>Sistem Tempahan Baju Sukan Sekolah</p>
+  </div>
+
+  <div id="mainForm">
+
+    <div class="section">
+      <h3>1. Maklumat Ibu Bapa</h3>
+
+      <label>Nama Ibu Bapa / Penjaga</label>
+      <input id="parent" placeholder="Masukkan nama">
+
+      <label>No. Telefon</label>
+      <input id="phone" type="tel" placeholder="Contoh: 0123456789">
+
+      <label>Nama Murid</label>
+      <input id="student" list="studentSuggestions"
+        oninput="updateStudentInfo()"
+        placeholder="Taip nama murid untuk cari..." autocomplete="off">
+      <datalist id="studentSuggestions"></datalist>
+
+      <label>Kelas</label>
+      <input id="className" readonly placeholder="Kelas akan keluar automatik">
+
+      <label>Rumah Sukan</label>
+      <input id="houseName" readonly placeholder="Rumah sukan akan keluar automatik">
+    </div>
+
+    <div class="section">
+      <h3>2. Pilih Baju</h3>
+      <p style="font-size:13px;color:#666">
+        Tekan gambar baju untuk memilih jenis lengan dan saiz.
+      </p>
+      <div id="products" class="products">
+        Sedang memuatkan produk...
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>3. Ringkasan Tempahan</h3>
+      <div id="cart">
+        <p style="color:#888">Belum ada tempahan.</p>
+      </div>
+
+      <div class="total" id="total">Jumlah: RM 0.00</div>
+
+      <button class="submit-btn" id="submitBtn"
+        onclick="sendOrder()">
+        HANTAR TEMPAHAN
+      </button>
+
+      <div id="error" class="error"></div>
+    </div>
+
+  </div>
+
+  <div id="toast" class="toast-overlay">
+  <div class="toast-box">
+    <div class="toast-icon">✓</div>
+    <div class="toast-message">
+      Tempahan berjaya ditambah!
+    </div>
+  </div>
+</div><div class="success" id="success">
+    <h3>Tempahan Berjaya!</h3>
+    <p id="successText"></p>
+    <a id="receiptLink" target="_blank">
+      MUAT TURUN RESIT PDF
+    </a>
+  </div>
+
+</div>
+
+<script>
+let formData = {};
+let cart = [];
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[c]);
+}
+
+function loadData() {
+  google.script.run
+    .withSuccessHandler(data => {
+      formData = data;
+      loadStudents();
+      loadProducts();
+    })
+    .withFailureHandler(showError)
+    .getFormData();
+}
+
+function loadStudents() {
+  const suggestions = document.getElementById('studentSuggestions');
+  suggestions.innerHTML = '';
+
+  formData.students.forEach(s => {
+    const option = document.createElement('option');
+    option.value = s.name;
+    suggestions.appendChild(option);
+  });
+}
+
+function updateStudentInfo() {
+  const name = document.getElementById('student').value.trim();
+  const student = formData.students.find(s => s.name === name);
+
+  document.getElementById('className').value = student ? student.className : '';
+  document.getElementById('houseName').value = student ? student.houseName : '';
+}
+
+function loadProducts() {
+  const container = document.getElementById('products');
+  container.innerHTML = '';
+
+  formData.products.forEach((p, i) => {
+    const image = p.image
+      ? `<img class="product-image"
+          src="${escapeHTML(p.image)}"
+          alt="${escapeHTML(p.name)}">`
+      : `<div class="product-image"
+          style="display:flex;align-items:center;justify-content:center">
+          <span>👕 Tekan untuk pilih</span>
+        </div>`;
+
+    container.innerHTML += `
+      <div class="product" id="product${i}" onclick="toggleOptions(${i})">
+        ${image}
+        <div class="product-name">${escapeHTML(p.name)}</div>
+        <div class="product-price">
+          RM ${Number(p.shortPrice).toFixed(2)} (Pendek)
+          /
+          RM ${Number(p.longPrice).toFixed(2)} (Panjang)
+        </div>
+
+        <div class="options" id="options${i}" onclick="event.stopPropagation()">
+          <label>Jenis Lengan</label>
+          <select id="sleeve${i}" onchange="updatePrice(${i})">
+            <option value="Pendek">Lengan Pendek</option>
+            <option value="Panjang">Lengan Panjang</option>
+          </select>
+
+          <div id="price${i}" style="color:#176b45;font-weight:bold;margin-top:8px">
+            Harga: RM ${Number(p.shortPrice).toFixed(2)}
+          </div>
+
+          <label>Saiz</label>
+          <select id="size${i}">
+            ${formData.sizes.map(s =>
+              `<option value="${s}">${s}</option>`
+            ).join('')}
+          </select>
+
+          <label>Kuantiti</label>
+          <input id="qty${i}" type="number"
+            min="1" max="50" value="1">
+
+          <button class="add-btn"
+            onclick="addItem(${i})">
+            TAMBAH TEMPAHAN
+          </button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+
+// Buka/tutup pilihan bagi setiap kad baju
+function toggleOptions(i) {
+  const selectedCard = document.getElementById('product' + i);
+  const selectedOptions = document.getElementById('options' + i);
+  const shouldOpen = !selectedOptions.classList.contains('show');
+
+  // Tutup kad lain supaya paparan lebih kemas
+  formData.products.forEach((p, index) => {
+    document.getElementById('options' + index).classList.remove('show');
+    document.getElementById('product' + index).classList.remove('selected');
+  });
+
+  if (shouldOpen) {
+    selectedOptions.classList.add('show');
+    selectedCard.classList.add('selected');
+  }
+}
+
+function updatePrice(i) {
+  const p = formData.products[i];
+
+  const sleeve = document.getElementById('sleeve' + i).value;
+
+  const price = sleeve === 'Pendek'
+    ? p.shortPrice
+    : p.longPrice;
+
+  document.getElementById('price' + i).innerText =
+    'Harga: RM ' + Number(price).toFixed(2);
+}
+
+
+function addItem(i) {
+  const p = formData.products[i];
+
+  const button = document.querySelector(
+    '#options' + i + ' .add-btn'
+  );
+
+  // Elakkan tekanan berulang
+  if (button.disabled) return;
+
+  button.disabled = true;
+
+  const sleeve = document.getElementById('sleeve' + i).value;
+  const size = document.getElementById('size' + i).value;
+  const qty = Number(document.getElementById('qty' + i).value);
+
+  if (!Number.isInteger(qty) || qty < 1 || qty > 50) {
+    alert('Sila masukkan kuantiti antara 1 hingga 50.');
+    button.disabled = false;
+    return;
+  }
+
+  const existing = cart.findIndex(x =>
+    x.id === p.id &&
+    x.sleeve === sleeve &&
+    x.size === size
+  );
+
+  if (existing >= 0) {
+    cart[existing].qty += qty;
+  } else {
+    cart.push({
+      id: p.id,
+      name: p.name,
+      sleeve,
+      size,
+      qty
+    });
+  }
+
+  // Reset pilihan kuantiti
+  document.getElementById('qty' + i).value = 1;
+
+  // Tutup semua kad pilihan baju
+  formData.products.forEach((product, index) => {
+    document.getElementById('options' + index)
+      .classList.remove('show');
+
+    document.getElementById('product' + index)
+      .classList.remove('selected');
+  });
+
+  // Kemas kini ringkasan tempahan
+  renderCart();
+
+  // Paparkan notifikasi
+  showToast();
+
+  setTimeout(() => {
+    button.disabled = false;
+  }, 500);
+}
+function showToast() {
+  const toast = document.getElementById('toast');
+
+  toast.classList.add('show');
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 800);
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  renderCart();
+}
+
+function renderCart() {
+  const container = document.getElementById('cart');
+  let total = 0;
+
+  if (cart.length === 0) {
+    container.innerHTML = '<p>Belum ada tempahan.</p>';
+  } else {
+    container.innerHTML = '';
+
+    cart.forEach((item, i) => {
+      const product = formData.products.find(p => p.id === item.id);
+      const unitPrice = item.sleeve === 'Pendek'
+        ? Number(product.shortPrice)
+        : Number(product.longPrice);
+      const amount = unitPrice * item.qty;
+      total += amount;
+
+      container.innerHTML += `
+        <div class="cart-item">
+          <div>
+            <b>${escapeHTML(item.name)}</b><br>
+            Lengan ${escapeHTML(item.sleeve)} |
+            Saiz ${escapeHTML(item.size)}<br>
+            ${item.qty} helai × RM ${unitPrice.toFixed(2)}
+            = RM ${amount.toFixed(2)}
+          </div>
+          <button class="remove"
+            onclick="removeItem(${i})">✕</button>
+        </div>
+      `;
+    });
+  }
+
+  document.getElementById('total').innerText =
+    'Jumlah: RM ' + total.toFixed(2);
+}
+
+function sendOrder() {
+  const parent = document.getElementById('parent').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const studentName = document.getElementById('student').value.trim();
+  const selectedStudent = formData.students.find(s => s.name === studentName);
+
+  if (!parent || !phone || !selectedStudent || cart.length === 0) {
+    showError('Sila lengkapkan maklumat dan pilih sekurang-kurangnya satu baju.');
+    return;
+  }
+
+  if (!/^[0-9+\-\s()]{8,20}$/.test(phone)) {
+    showError('Sila masukkan nombor telefon yang sah.');
+    return;
+  }
+
+  const data = {
+    parent,
+    phone,
+    student: selectedStudent.name,
+    items: cart.map(item => ({
+      id: item.id,
+      sleeve: item.sleeve,
+      size: item.size,
+      qty: item.qty
+    }))
+  };
+
+  const button = document.getElementById('submitBtn');
+  button.disabled = true;
+  button.innerText = 'SEDANG MEMPROSES...';
+  document.getElementById('error').innerText = '';
+
+  google.script.run
+    .withSuccessHandler(result => {
+      button.disabled = false;
+      button.innerText = 'HANTAR TEMPAHAN';
+
+      if (!result.success) {
+        showError('Tempahan tidak berjaya.');
+        return;
+      }
+
+      document.getElementById('mainForm').style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+
+      document.getElementById('successText').innerText =
+        'No. Resit: ' + result.orderNo +
+        ' | Jumlah: RM ' + Number(result.total).toFixed(2);
+
+      document.getElementById('receiptLink').href =
+        result.receiptUrl;
+    })
+    .withFailureHandler(error => {
+      button.disabled = false;
+      button.innerText = 'HANTAR TEMPAHAN';
+      showError(error.message || 'Ralat sistem. Sila cuba semula.');
+    })
+    .submitOrder(data);
+}
+
+function showError(error) {
+  document.getElementById('error').innerText =
+    typeof error === 'string' ? error : error.message;
+}
+
+loadData();
+</script>
+</body>
+</html>
